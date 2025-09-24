@@ -1,13 +1,13 @@
 #  q(save = "no")
 cat("\n\n-------------------- Generate model 0 --------------------")
 rm(list = ls())
-pkg <- c("ddModel", "ggdmcPrior", "ggdmcPhi")
+pkg <- c("ddModel", "ggdmcPrior")
 suppressPackageStartupMessages(tmp <- sapply(pkg, require,
     character.only = TRUE
 ))
 
-cat("\nWorking directory: ", getwd(), "\n")
-wkdir <- "~/Documents/ddModel/tests/testthat/Group1/"
+# cat("\nWorking directory: ", getwd(), "\n")
+# wkdir <- "~/Documents/ddModel/tests/testthat/Group1/"
 model <- ggdmcModel::BuildModel(
     p_map = list(
         a = "1", v = "1", z = "1", d = "1", sz = "1", sv = "1",
@@ -52,20 +52,12 @@ p_vector <- unsorted_p_vector[sort(names(unsorted_p_vector))]
 dat <- simulate(sub_model, nsim = 32, parameter_vector = p_vector, n_subject = 1)
 hdat <- simulate(pop_model, nsim = 64, n_subject = 5)
 
-# result <- .new_convert2datalist(dat)
-# result[[1]]
-# result[[2]]
-
-# result <- .new_convert2datalist(hdat)
-# result[[1]]
-# result[[2]]
 
 sub_dmis <- ggdmcModel::BuildDMI(dat, model)
 sub_dmis2 <- ggdmcModel::BuildDMI(hdat, model)
 
 sub_dmis[[1]]@data
 sub_dmis[[1]]@node_1_index
-
 
 sub_dmis2[[1]]@data
 sub_dmis2[[1]]@node_1_index
@@ -75,8 +67,3 @@ sub_dmis2[[2]]@node_1_index
 
 sub_dmis2[[3]]@data
 sub_dmis2[[3]]@node_1_index
-
-order(names(sub_dmis2[[1]]@data))
-sub_dmis2[[2]]
-head(trials)
-trials

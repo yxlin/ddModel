@@ -19,6 +19,7 @@ This package supports:
 - **Seamless integration**: designed to work smoothly with the `ggdmc`
 
 ![Conceptual illustration of the Diffusion Decision Model](man/figures/ddm_avzt0_fixed_vars.svg)
+
 *Figure: Illustration of the DDM. Evidence accumulates over time with drift rate **v** until it reaches one of the decision boundaries (**a** or **0**). The starting point **z** and non-decision time **t₀** are also shown; variability parameters, sv, sz, and st₀ were set to 0.*
 
 

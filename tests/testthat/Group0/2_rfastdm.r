@@ -1,4 +1,4 @@
-q(save = "no")
+# q(save = "no")
 cat("\n\n-------------------- rfastdm --------------------")
 rm(list = ls())
 pkg <- c("ddModel")
@@ -20,9 +20,3 @@ p_vector <- unsorted_p_vector[sort(names(unsorted_p_vector))]
 set.seed(123)
 time_parameters <- c(-1, 1, 0.01)
 res0 <- rfastdm(n = 1, parameters_r = p_vector, time_parameters_r = time_parameters, debug = T)
-res0
-
-
-# set.seed(123)
-# res0 <- rfastdm(p_vector, n = 32)
-# res0
