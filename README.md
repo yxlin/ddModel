@@ -6,7 +6,7 @@
 [![License: GPL-3](https://img.shields.io/badge/license-GPL--3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![R-CMD-check](https://github.com/yxlin/ddModel/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/yxlin/ddModel/actions/workflows/R-CMD-check.yaml)
 
-`ddModel` provides fast and flexible computational tools for the **Decision Diffusion Model (DDM)** - a widely used cognitive model for analysing *choice* and *response time* (RT) in speeded decision-making tasks.
+**`ddModel` 0.2.9.1 (development)** provides fast and flexible computational tools for the **Decision Diffusion Model (DDM)** - a widely used cognitive model for analysing *choice* and *response time* (RT) in speeded decision-making tasks.
 
 ## 🔍 Overview
 This package supports:
