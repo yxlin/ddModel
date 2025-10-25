@@ -1,5 +1,6 @@
 #include "ggdmcHeaders/ddm_simulation.h"
-#include <RcppArmadillo.h>
+#include <ggdmcHeaders/common_type_casting.h>
+#include <ggdmcHeaders/likelihood_type_casting.h>
 #include <ggdmcHeaders/simulation_type_casting.h>
 
 //' @rdname fastdm
@@ -115,8 +116,7 @@ bool validate_ddm_parameters(const Rcpp::S4 &rt_model_r,
                              const Rcpp::NumericVector &parameters_r,
                              bool debug = false)
 {
-  // auto d_ptr = new_design_light_rt_model(rt_model_r);
-  auto d_ptr = new_design_light(rt_model_r);
+  auto d_ptr = new_design_from_dmi(rt_model_r);
   size_t nparameter = parameters_r.size();
   if (d_ptr->m_n_free_parameter != nparameter)
   {
@@ -125,7 +125,6 @@ bool validate_ddm_parameters(const Rcpp::S4 &rt_model_r,
                ", but got " + nparameter);
   }
 
-  // auto l_ptr = new_likelihood_for_simulation(rt_model_r);
   auto parameters = Rcpp::as<std::vector<double>>(parameters_r);
 
   bool is_valid = false;
@@ -238,7 +237,7 @@ Rcpp::DataFrame simulate_ddm_trials(
 
   // Rcpp::Rcout << "Going into new_design_light: ddm2R.cpp\n";
   // 1. Set up a new design instance
-  auto d_ptr = new_design_light(rt_model_r);
+  auto d_ptr = new_design_from_dmi(rt_model_r);
 
   // 2. Trial distribution setup
   unsigned int n_condition = d_ptr->m_n_cell / d_ptr->m_n_accumulator;
